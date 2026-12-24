@@ -15,84 +15,115 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2440b8">
+<meta name="theme-color" content="#0f3a66">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1430);--ink:light-dark(#14183a,#eef0fb);--soft:light-dark(#50557a,#b3b9dd);--line:light-dark(#cfd3e8,#343c70);--hot:light-dark(#a93313,#ff9d7d);--blue:#2440b8;--clay:#b93c1a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#1d2430;--soft:#5b6575;--line:#e3e8ef;--hot:#1565a8;--blue:#1565a8;--navy:#0b2c4f;--sky:#e9f2fa;--alert:#b3261e;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4.2vw,44px)}h3{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(27px,3.2vw,38px)}h3{font-size:20px}h1,main h2,main h3{color:var(--navy)}.gas h2,.no h2,.pd h2,.pd h3,.stop h3{color:#fff}
 p{margin:0;max-width:66ch}ul{list-style:none;margin:0;padding:0}
 .band{padding:clamp(36px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:9px 15px;border-radius:6px;cursor:pointer}
-:focus-visible{outline:3px solid #ff9d7d;outline-offset:3px}
+button{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:9px 17px;border-radius:999px;cursor:pointer}
+:focus-visible{outline:3px solid #8cc4ee;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>[hidden]{display:none!important}.nav{background:var(--blue);padding:14px max(5vw,16px) 0}.nav .in{display:flex;gap:8px;border-bottom:1px solid #6f85e0}.nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;min-height:46px;border-bottom:4px solid transparent}.nav a[aria-current]{border-color:#ff9d7d}</style>
-<style>.site{background:#fff;padding:12px max(5vw,16px)}.site .in{display:flex;align-items:center;justify-content:space-between;gap:16px}.site img{display:block;height:46px;width:auto}.site a{color:#14183a;font-weight:600;text-decoration:none;padding:6px 0}.site a:last-child{text-decoration:underline;padding:10px 0}</style>
-<div class="site"><div class="in"><a href="/"><img src="/img/logo-jota.jpg" alt="Jota Engenharia, página inicial" width="140" height="46"></a><a href="/">Voltar ao site</a></div></div>
-<nav class="nav" aria-label="Seções"><div class="in"><a id="t-casa" href="#casa" aria-current>Dentro de casa</a><a id="t-predio" href="#predio">No prédio</a></div></nav>
+<style>[hidden]{display:none!important}
+.sh{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.sh a{color:#334;text-decoration:none}
+.sh .nav{width:min(1160px,92%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}.sh .logo img{display:block;height:46px;width:auto}
+.sh ul{display:flex;gap:1.8rem;font-weight:600;font-size:.95rem}.sh ul a:hover,.sh ul a[aria-current]{color:var(--blue)}
+.sh .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:.9rem;background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.35)}.sh .btn svg{width:20px;height:20px;flex:none}
+.sh .menu-btn{display:none;background:none;border:0;padding:6px 10px;border-radius:6px}.sh .menu-btn span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0}
+@media(max-width:820px){.sh .menu-btn{display:block}.sh ul{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);display:none}.sh ul.open{display:flex}.sh ul a{display:block;padding:1rem 4%}.sh .btn{display:none}}
+html{scroll-padding-top:72px}
+.intro{background:var(--sky);padding-block:clamp(28px,4vw,52px) clamp(24px,3vw,36px)}.intro h1+p{margin-top:12px;font-size:18px;color:var(--soft)}
+.tabs{scroll-margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.tabs a{background:#fff;border:2px solid transparent;border-radius:14px;padding:18px 22px;color:var(--soft);text-decoration:none;box-shadow:0 10px 30px rgba(11,44,79,.10)}
+.tabs b{display:block;font-size:19px;color:var(--navy)}.tabs a[aria-current]{border-color:var(--blue)}.tabs a[aria-current] b{color:var(--blue)}.tabs span{display:block;margin-top:4px;font-size:15px}
+.intro .obs{margin-top:20px;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.tabs{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<header class="sh">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="Jota Engenharia - início"><img src="/img/logo-jota.jpg" alt="Jota Engenharia" width="140" height="46"></a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="/#servicos">Serviços</a></li>
+      <li><a href="/#sobre">Sobre</a></li>
+      <li><a href="/#clientes">Clientes</a></li>
+      <li><a href="/guia" aria-current="page">Guia de reparos</a></li>
+      <li><a href="/#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/5598984270850?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Jota%20Engenharia." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+      Fale conosco
+    </a>
+  </div>
+</header>
+<section class="intro band"><div class="in"><h1>Guia de reparos e manutenção</h1>
+<p>Este guia gratuito da Jota Engenharia ajuda você a entender um problema em casa ou no prédio, resolver o que é simples com segurança e saber quando é hora de chamar um profissional.</p>
+<nav class="tabs" aria-label="Partes do guia"><a id="t-casa" href="#casa" aria-current><b>Dentro de casa</b><span>Para quem quer resolver sozinho. Escolha o problema e veja o que separar, o passo a passo e o momento de parar.</span></a><a id="t-predio" href="#predio"><b>No prédio</b><span>Para síndicos, zeladores e moradores. Veja o que verificar, com que frequência, e monte a rotina do edifício.</span></a></nav>
+<p class="obs">As orientações são gerais e não substituem a avaliação de um profissional no local.</p></div></section>
 <div id="casa-v">
 
 <style>
-.hero{background:var(--blue);color:#fff;padding-block:clamp(24px,3vw,44px) 0}
+.hero{background:var(--navy);color:#fff;padding-block:clamp(24px,3vw,44px) 0}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px 44px;align-items:end}
-.txt{align-self:center;padding-bottom:28px}.hero p{margin-top:14px;color:#e3e8ff}
+.txt{align-self:center;padding-bottom:28px}.hero p{margin-top:14px;color:#dbe6f2}
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-#chips button{background:transparent;color:#fff;border:1.5px solid #8ea0ee}#chips [aria-pressed=true]{background:#fff;color:#14183a;border-color:#fff}
+#chips button{background:transparent;color:#fff;border:1.5px solid #4d79a5}#chips [aria-pressed=true]{background:#fff;color:#0b2c4f;border-color:#fff}
 svg{display:block;width:100%;height:auto}
-.lab{cursor:pointer}.lab rect{fill:#fff}.lab text{font:600 22px Barlow,system-ui,sans-serif;fill:#14183a;text-anchor:middle}
-.lab path{stroke:#14183a;stroke-width:2.5}.lab circle{fill:#14183a}
-.on rect{fill:var(--clay)}.on text{fill:#fff}.on circle{fill:var(--clay)}
+.lab{cursor:pointer}.lab rect{fill:#fff}.lab text{font:600 22px Inter,system-ui,sans-serif;fill:#0b2c4f;text-anchor:middle}
+.lab path{stroke:#0b2c4f;stroke-width:2.5}.lab circle{fill:#0b2c4f}
+.on rect{fill:var(--blue)}.on text{fill:#fff}.on circle{fill:var(--blue)}
 @media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.txt{padding:0}.lab text{font-size:25px}}
 </style>
 <header class="hero band"><div class="in">
-<div class="txt"><h1>O que precisa de conserto na sua casa?</h1>
+<div class="txt"><h2>O que precisa de conserto na sua casa?</h2>
 <p>Escolha o problema para ver o passo a passo e saber até onde dá para ir sozinho.</p>
 <div id="chips" role="group" aria-label="Problemas"></div></div>
 <svg viewBox="0 0 680 540" aria-hidden="true">
-<circle cx="86" cy="80" r="40" fill="#ffd9a8"/><path d="M0 500V390q70-60 130 0v110zM580 500V370q50-50 100 0v130z" fill="#3a56cc"/>
-<rect y="496" width="680" height="44" fill="#8f3a22"/><rect y="496" width="680" height="8" fill="#c8674a"/>
-<path d="M480 40h44v70h-44z" fill="#e6d3bc"/><path d="M508 40h16v70h-16z" fill="#c4ac90"/>
-<path d="M340 14L640 134H40z" fill="#c8431f"/><path d="M340 14L640 134H560L340 40z" fill="#93300f"/>
-<rect x="66" y="130" width="548" height="368" fill="#fff7ec"/>
-<rect x="78" y="134" width="256" height="170" fill="#bfe0ee"/><rect x="346" y="134" width="256" height="170" fill="#f6dcb8"/>
-<rect x="78" y="316" width="256" height="170" fill="#f9e9c9"/><rect x="346" y="316" width="256" height="170" fill="#dfe3f7"/>
-<g fill="#a08b74"><rect x="66" y="304" width="548" height="12"/><rect x="334" y="134" width="12" height="362"/><rect x="66" y="486" width="548" height="12"/></g>
-<path d="M78 264h256M118 134v170M158 134v170M198 134v170M238 134v170M278 134v170" stroke="#a4cfe0" stroke-width="2"/>
+<circle cx="86" cy="80" r="40" fill="#ffd9a8"/><path d="M0 500V390q70-60 130 0v110zM580 500V370q50-50 100 0v130z" fill="#174a7c"/>
+<rect y="496" width="680" height="44" fill="#33475f"/><rect y="496" width="680" height="8" fill="#5b7390"/>
+<path d="M480 40h44v70h-44z" fill="#dbe6f0"/><path d="M508 40h16v70h-16z" fill="#a9bccf"/>
+<path d="M340 14L640 134H40z" fill="#2a86c9"/><path d="M340 14L640 134H560L340 40z" fill="#1565a8"/>
+<rect x="66" y="130" width="548" height="368" fill="#ffffff"/>
+<rect x="78" y="134" width="256" height="170" fill="#cfe6f6"/><rect x="346" y="134" width="256" height="170" fill="#e3edf6"/>
+<rect x="78" y="316" width="256" height="170" fill="#eaf2f9"/><rect x="346" y="316" width="256" height="170" fill="#d3e3f1"/>
+<g fill="#7f93aa"><rect x="66" y="304" width="548" height="12"/><rect x="334" y="134" width="12" height="362"/><rect x="66" y="486" width="548" height="12"/></g>
+<path d="M78 264h256M118 134v170M158 134v170M198 134v170M238 134v170M278 134v170" stroke="#a9cfe8" stroke-width="2"/>
 <path d="M104 134v36h34" stroke="#7f8798" stroke-width="7" fill="none"/><path d="M122 168h34l8 14h-50z" fill="#5b6378"/><path d="M126 190v52M139 190v66M152 190v52" stroke="#4fa3dc" stroke-width="3" stroke-dasharray="9 7"/>
 <rect x="258" y="210" width="50" height="42" rx="4" fill="#fff"/><path d="M294 210h14v42h-14z" fill="#d5dbe8"/><path d="M236 252h72q-4 34-28 36v16h-32v-16q-14-10-12-36z" fill="#fff"/><path d="M230 248h78v8h-78z" fill="#d5dbe8"/>
 <rect x="452" y="180" width="60" height="124" fill="#a86a3c"/><path d="M500 180h12v124h-12z" fill="#824c26"/><circle cx="494" cy="246" r="5" fill="#ffd35c"/>
 <path d="M602 134v80q-20-6-26-30-22-8-20-50z" fill="#7c8a5c"/><circle cx="560" cy="196" r="6" fill="#7c8a5c"/><circle cx="586" cy="230" r="7" fill="#7c8a5c"/>
-<rect x="362" y="256" width="72" height="48" fill="#2f56c8"/><rect x="362" y="246" width="30" height="14" fill="#fff"/>
-<rect x="88" y="418" width="160" height="68" fill="#5673d8"/><rect x="84" y="408" width="168" height="12" fill="#fff"/><path d="M168 420v66" stroke="#2440b8" stroke-width="4"/>
+<rect x="362" y="256" width="72" height="48" fill="#1565a8"/><rect x="362" y="246" width="30" height="14" fill="#fff"/>
+<rect x="88" y="418" width="160" height="68" fill="#2a86c9"/><rect x="84" y="408" width="168" height="12" fill="#fff"/><path d="M168 420v66" stroke="#1565a8" stroke-width="4"/>
 <path d="M136 408v-34q0-14 15-14t15 14v8" stroke="#7f8798" stroke-width="8" fill="none"/><path d="M166 390q7 10 0 14-7-4 0-14z" fill="#2f86c4"/>
-<rect x="266" y="410" width="58" height="76" fill="#eceff6"/><path d="M310 410h14v76h-14z" fill="#c5cbdc"/><rect x="274" y="434" width="32" height="34" fill="#14183a"/>
-<rect x="364" y="432" width="130" height="54" rx="8" fill="#c8431f"/><rect x="374" y="406" width="110" height="38" rx="8" fill="#e06a45"/>
+<rect x="266" y="410" width="58" height="76" fill="#eceff6"/><path d="M310 410h14v76h-14z" fill="#c5cbdc"/><rect x="274" y="434" width="32" height="34" fill="#0b2c4f"/>
+<rect x="364" y="432" width="130" height="54" rx="8" fill="#2a86c9"/><rect x="374" y="406" width="110" height="38" rx="8" fill="#7db9e2"/>
 <rect x="548" y="350" width="40" height="54" rx="3" fill="#7f8798"/><path d="M556 362h24M556 376h24M556 390h24" stroke="#fff" stroke-width="5"/>
-<rect x="528" y="448" width="26" height="22" rx="3" fill="#fff"/><path d="M537 455v8M545 455v8" stroke="#14183a" stroke-width="3"/>
-<rect x="386" y="344" width="58" height="38" fill="#fff"/><path d="M386 382l20-22 14 12 10-8 14 18z" fill="#2440b8"/>
+<rect x="528" y="448" width="26" height="22" rx="3" fill="#fff"/><path d="M537 455v8M545 455v8" stroke="#0b2c4f" stroke-width="3"/>
+<rect x="386" y="344" width="58" height="38" fill="#fff"/><path d="M386 382l20-22 14 12 10-8 14 18z" fill="#1565a8"/>
 <g id="labs"></g></svg>
 </div></header>
 
 <style>
 #g{scroll-margin-top:0}.head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-.lvl{font-weight:600;padding:8px 14px;border-radius:6px;background:var(--blue);color:#fff}.lvl.x{background:var(--clay)}
+.lvl{font-weight:600;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff}.lvl.x{background:var(--navy)}
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 56px;margin-top:26px}
 .why{color:var(--soft);margin-top:12px}
 ol{margin:0;padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:46px minmax(0,1fr) clamp(112px,16vw,176px);align-items:center;gap:0 6px;padding:12px 0;border-top:1px solid var(--line)}
-ol li::before{content:counter(n);font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--hot)}
-.mini{width:56px;flex:none}.side li{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.side h3{margin-bottom:10px}.stop{background:var(--clay);color:#fff;border-radius:8px;padding:20px 22px;margin-top:28px}.stop p{margin-top:0}
+ol li::before{content:counter(n);font:700 34px/1 Inter,system-ui,sans-serif;color:var(--hot)}
+.mini{width:56px;flex:none}.side li{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.side h3{margin-bottom:10px}.stop{background:var(--alert);color:#fff;border-radius:14px;padding:20px 22px;margin-top:28px}.stop p{margin-top:0}
 @media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main><section class="band" id="g" aria-live="polite"><div class="in" id="guide"></div></section>
 
 <style>
-.gas{background:var(--clay);color:#fff}.gas .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px}
-.gas p{margin-top:12px}.gas li{padding:11px 0;border-bottom:1px solid #e58a6d}
+.gas{background:var(--alert);color:#fff}.gas .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px}
+.gas p{margin-top:12px}.gas li{padding:11px 0;border-bottom:1px solid #d98a85}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 48px;margin-top:26px}.three li{border-top:2px solid var(--ink);padding-top:16px}.three p{margin-top:8px;color:var(--soft)}
 </style>
 <section class="band gas"><div class="in"><div><h2>Cheiro de gás é emergência</h2><p>Não tente consertar. Saia de casa e, já do lado de fora, ligue para o Corpo de Bombeiros: <b>193</b>.</p></div>
@@ -104,14 +135,14 @@ ol li::before{content:counter(n);font:700 34px/1 "Barlow Condensed",sans-serif;c
 <li><h3>Parede: descubra o que passa nela</h3><p>Canos e fios costumam correr em linha reta a partir de registros, torneiras, tomadas e interruptores.</p></li>
 </ul></div></section>
 
-<style>.no{background:var(--blue);color:#fff}.no ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 56px;margin-top:22px}.no li{padding:13px 0;border-bottom:1px solid #6f85e0}footer{font-size:15px;color:var(--soft)}footer p{max-width:85ch}</style>
+<style>.reg{background:var(--blue)}.reg li{border-color:#5f9ccd}.no{background:var(--navy);color:#fff}.no ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 56px;margin-top:22px}.no li{padding:13px 0;border-bottom:1px solid #2b527d}footer{font-size:15px;color:var(--soft)}footer p{max-width:85ch}</style>
 <section class="band no"><div class="in"><h2>Isto não é serviço para fazer sozinho</h2><ul>
 <li>Qualquer reparo na rede ou em aparelho a gás</li><li>Quebrar, abrir ou retirar parede, mesmo pequena</li><li>Trinca que cresce ou aparece em pilar, viga ou laje</li><li>Trocar disjuntor, fiação ou mexer dentro do quadro</li><li>Trabalho em telhado, fachada ou do lado de fora da janela</li><li>Vazamento dentro da parede ou vindo do vizinho</li></ul></div></section><style>
 .ct .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;align-items:center}
-.tel{font:700 clamp(38px,5vw,56px)/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}.ct address{font-style:normal;color:var(--soft);margin:10px 0 18px}.ct address a{color:var(--hot)}
-.wa{display:inline-block;background:var(--clay);color:#fff;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:6px}.stop a{color:#fff;font-weight:600;display:inline-block;padding-top:12px}
+.tel{font:700 clamp(38px,5vw,56px)/1 Inter,system-ui,sans-serif;white-space:nowrap}.ct address{font-style:normal;color:var(--soft);margin:10px 0 18px}.ct address a{color:var(--hot)}
+.wa{display:inline-block;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;box-shadow:0 8px 20px rgba(37,211,102,.35)}.stop a{color:#fff;font-weight:600;display:inline-block;padding-top:12px}
 @media(min-width:680px){.pd .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}}
-.lojas{display:flex;flex-wrap:wrap;gap:0 20px}.pd{background:var(--blue);color:#fff}.pd svg{border-radius:8px;margin-bottom:18px}.pd .three li{border:0;padding:0}.pd .three p{color:#e3e8ff}.pd a{color:#fff;font-weight:600;display:inline-block;padding:12px 0}
+.lojas{display:flex;flex-wrap:wrap;gap:0 20px}.pd{background:var(--navy);color:#fff}.pd svg{border-radius:14px;margin-bottom:18px}.pd .three li{border:0;padding:0}.pd .three p{color:#dbe6f2}.pd a{color:#fff;font-weight:600;display:inline-block;padding:12px 0}
 </style>
 <section class="band ct"><div class="in"><div><h2>Não deu para resolver sozinho?</h2><p class="why">A Jota Engenharia faz pequenos reparos, instalações elétricas e hidráulicas e reformas.</p></div>
 <div><div class="tel">(98) 98427-0850</div><address>Jota Engenharia, São Luís, MA<br>Edifício São Luís Offices, sala 706<br><a href="https://www.instagram.com/jota_engenharia_slz/">@jota_engenharia_slz</a> e <a href="/">jotaslz.com</a></address><a class="wa" href="https://wa.me/5598984270850?text=Ol%C3%A1%21%20Vi%20o%20guia%20de%20reparos%20e%20preciso%20de%20ajuda%20em%20casa.">Falar no WhatsApp</a></div></div></section>
@@ -120,48 +151,59 @@ ol li::before{content:counter(n);font:700 34px/1 "Barlow Condensed",sans-serif;c
 
 <div id="v-predio" hidden>
 <style>
-.pr .lab path{stroke:#fff}.pr .lab circle{fill:#fff}.pr .on circle{fill:var(--clay);stroke:#fff;stroke-width:2.5}.pr .lab text{font-size:23px}.lab:focus-visible{outline:0}.lab:focus-visible rect{stroke:#ffb59e;stroke-width:5}
-.card{background:#fff;color:#14183a;border-radius:8px;padding:20px 22px;margin-top:24px;min-height:300px}
-.card li{padding:10px 0;border-top:1px solid #cfd3e8}.card ul{margin-top:12px}.card b{color:#a93313;font-weight:600}.card small{font-size:15px;color:#50557a;display:block}
-@media(max-width:640px){.pr .txt{display:contents}.pr h1{order:1}.pr p{order:2;margin:0}.pr svg{order:3}.pr .card{order:4;margin:0 0 28px;min-height:0}.pr .lab text{font-size:25px}}
+.pr .lab path{stroke:#fff}.pr .lab circle{fill:#fff}.pr .on circle{fill:var(--blue);stroke:#fff;stroke-width:2.5}.pr .lab text{font-size:23px}.lab:focus-visible{outline:0}.lab:focus-visible rect{stroke:#8cc4ee;stroke-width:5}
+.card{background:#fff;color:#1d2430;border-radius:14px;padding:20px 22px;margin-top:24px;min-height:300px}
+.card li{padding:10px 0;border-top:1px solid #e3e8ef}.card ul{margin-top:12px}.card b{color:#1565a8;font-weight:600}.card small{font-size:15px;color:#5b6575;display:block}
+@media(max-width:640px){.pr .txt{display:contents}.pr h2{order:1}.pr p{order:2;margin:0}.pr svg{order:3}.pr .card{order:4;margin:0 0 28px;min-height:0}.pr .lab text{font-size:25px}}
 </style>
-<header class="hero pr band"><div class="in"><div class="txt"><h1>O que verificar no prédio, e quando</h1>
+<header class="hero pr band"><div class="in"><div class="txt"><h2>O que verificar no prédio, e quando</h2>
 <p>Toque em uma parte do edifício para ver as verificações, a frequência e quem deve fazer.</p><div class="card" id="card" aria-live="polite"></div></div>
 <svg viewBox="0 0 660 640" role="group" aria-label="Prédio em corte com nove sistemas selecionáveis">
-<circle cx="120" cy="86" r="44" fill="#ffd9a8"/><path d="M0 520V330h60v-50h70v240zM560 520V300h60v60h40v160z" fill="#3a56cc"/>
-<rect y="520" width="660" height="120" fill="#8f3a22"/><rect y="520" width="660" height="10" fill="#c8674a"/>
-<rect x="165" y="150" width="330" height="370" fill="#f4e7d6"/><rect x="455" y="150" width="40" height="370" fill="#dcc7ae"/><rect x="155" y="138" width="350" height="16" fill="#fff7ec"/><rect x="155" y="154" width="350" height="6" fill="#c4ac90"/>
-<rect x="255" y="72" width="110" height="66" fill="#e6d3bc"/><rect x="340" y="72" width="25" height="66" fill="#c9b195"/><rect x="265" y="92" width="72" height="40" fill="#4fa3dc"/><rect x="265" y="92" width="72" height="6" fill="#a7d8f5"/>
-<path d="M440 138V40M440 60l-10 14M440 60l10 14" stroke="#fff" stroke-width="5" fill="none"/><path d="M440 138H499V526" stroke="#b56a3a" stroke-width="4" fill="none"/>
-<g id="win"></g><rect x="318" y="160" width="126" height="360" fill="#fffaf2"/><path d="M318 160v360" stroke="#8d7760" stroke-width="5"/>
-<g fill="#a08b74"><rect x="318" y="244" width="126" height="9"/><rect x="318" y="334" width="126" height="9"/><rect x="318" y="424" width="126" height="9"/></g>
-<path d="M334 132V590" stroke="#2f86c4" stroke-width="7"/><path d="M348 253V600" stroke="#6d5a49" stroke-width="7"/>
-<path d="M362 334h9v-15h9v-15h9v-15h9v-15h9v-15h9M362 424h9v-15h9v-15h9v-15h9v-15h9v-15h9" fill="none" stroke="#8d7760" stroke-width="4"/>
-<g fill="#c8431f"><rect x="424" y="205" width="17" height="39"/><rect x="424" y="295" width="17" height="39"/><rect x="424" y="385" width="17" height="39"/></g>
+<circle cx="120" cy="86" r="44" fill="#ffd9a8"/><path d="M0 520V330h60v-50h70v240zM560 520V300h60v60h40v160z" fill="#174a7c"/>
+<rect y="520" width="660" height="120" fill="#33475f"/><rect y="520" width="660" height="10" fill="#5b7390"/>
+<rect x="165" y="150" width="330" height="370" fill="#f3f7fb"/><rect x="455" y="150" width="40" height="370" fill="#c9d8e7"/><rect x="155" y="138" width="350" height="16" fill="#ffffff"/><rect x="155" y="154" width="350" height="6" fill="#a9bccf"/>
+<rect x="255" y="72" width="110" height="66" fill="#dbe6f0"/><rect x="340" y="72" width="25" height="66" fill="#b4c6d8"/><rect x="265" y="92" width="72" height="40" fill="#4fa3dc"/><rect x="265" y="92" width="72" height="6" fill="#a7d8f5"/>
+<path d="M440 138V40M440 60l-10 14M440 60l10 14" stroke="#fff" stroke-width="5" fill="none"/><path d="M440 138H499V526" stroke="#8fa7c2" stroke-width="4" fill="none"/>
+<g id="win"></g><rect x="318" y="160" width="126" height="360" fill="#ffffff"/><path d="M318 160v360" stroke="#6b8099" stroke-width="5"/>
+<g fill="#7f93aa"><rect x="318" y="244" width="126" height="9"/><rect x="318" y="334" width="126" height="9"/><rect x="318" y="424" width="126" height="9"/></g>
+<path d="M334 132V590" stroke="#2f86c4" stroke-width="7"/><path d="M348 253V600" stroke="#4a5b70" stroke-width="7"/>
+<path d="M362 334h9v-15h9v-15h9v-15h9v-15h9v-15h9M362 424h9v-15h9v-15h9v-15h9v-15h9v-15h9" fill="none" stroke="#6b8099" stroke-width="4"/>
+<g fill="#2a86c9"><rect x="424" y="205" width="17" height="39"/><rect x="424" y="295" width="17" height="39"/><rect x="424" y="385" width="17" height="39"/></g>
 <rect x="362" y="462" width="40" height="50" rx="3" fill="#7f8798"/><path d="M385 470l-9 17h8l-5 16 13-20h-8l5-13z" fill="#ffd35c"/>
-<rect x="190" y="440" width="104" height="80" fill="#5b6b9a"/><path d="M190 456h104M190 472h104M190 488h104M190 504h104" stroke="#8d9cc9" stroke-width="3"/>
-<rect x="286" y="560" width="54" height="50" fill="#d9c5ac"/><rect x="292" y="574" width="42" height="30" fill="#4fa3dc"/><rect x="344" y="586" width="70" height="30" fill="#4d2416"/><rect x="350" y="600" width="58" height="12" fill="#a08050"/>
-<g fill="#b9a68f"><rect x="172" y="530" width="22" height="50"/><rect x="456" y="530" width="22" height="50"/><rect x="160" y="576" width="46" height="14"/><rect x="444" y="576" width="46" height="14"/></g><g id="plabs"></g></svg></div></header>
+<rect x="190" y="440" width="104" height="80" fill="#3f668f"/><path d="M190 456h104M190 472h104M190 488h104M190 504h104" stroke="#8fb2d3" stroke-width="3"/>
+<rect x="286" y="560" width="54" height="50" fill="#c5d2df"/><rect x="292" y="574" width="42" height="30" fill="#4fa3dc"/><rect x="344" y="586" width="70" height="30" fill="#1d2f45"/><rect x="350" y="600" width="58" height="12" fill="#a08050"/>
+<g fill="#a9b6c4"><rect x="172" y="530" width="22" height="50"/><rect x="456" y="530" width="22" height="50"/><rect x="160" y="576" width="46" height="14"/><rect x="444" y="576" width="46" height="14"/></g><g id="plabs"></g></svg></div></header>
 <style>
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
-#pchips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}#pchips button{background:transparent;color:var(--soft);border:1.5px solid var(--line)}#pchips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#copy{background:var(--clay);color:#fff;border:0}
+#pchips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}#pchips button{background:transparent;color:var(--soft);border:1.5px solid var(--line)}#pchips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}#copy{background:var(--blue);color:#fff;border:0}
 .per{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 36px;border-top:2px solid var(--ink);padding:18px 0 26px}.per p{color:var(--soft);font-size:16px}
 .per li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:2px 24px;padding:9px 0;border-bottom:1px solid var(--line)}.per li span{color:var(--soft);font-size:15px}.per li b{font-weight:600}
 @media(max-width:640px){.per,.per li{grid-template-columns:minmax(0,1fr)}}footer p+p{margin-top:10px}footer a{color:var(--hot)}
 </style>
 <main><section class="band"><div class="in"><div class="top"><div><h2>Monte a rotina do seu prédio</h2><p class="why">Desmarque o que o edifício não tem. A lista se ajusta e pode ser copiada para o WhatsApp ou uma planilha.</p></div><button id="copy">Copiar rotina</button></div>
 <div id="pchips" role="group" aria-label="Sistemas do prédio"></div><div id="plan"></div></div></section>
-<section class="band gas"><div class="in"><div><h2>Serviço sem registro não se comprova</h2><p>O histórico orienta a próxima intervenção e ajuda em discussões de garantia e responsabilidade.</p></div>
+<section class="band gas reg"><div class="in"><div><h2>Serviço sem registro não se comprova</h2><p>O histórico orienta a próxima intervenção e ajuda em discussões de garantia e responsabilidade.</p></div>
 <ul><li>Data, local e descrição do que foi feito</li><li>Empresa ou responsável pela execução</li><li>ART ou RRT, quando o serviço exigir</li><li>Laudos, notas fiscais e fotos de antes e depois</li><li>Pendências encontradas e prazo para resolver</li></ul></div></section>
 <section class="band"><div class="in"><h2>Sinais que pedem um engenheiro</h2><p class="why">Não espere a próxima data do plano. Se houver risco de queda ou de choque, isole a área primeiro.</p><ul class="three">
 <li><h3>Trinca que cresce</h3><p>Aumenta, atravessa a parede ou aparece em pilar, viga ou laje.</p></li><li><h3>Armadura exposta</h3><p>Concreto soltando ou mancha de ferrugem indica corrosão do aço.</p></li><li><h3>Revestimento oco ou solto</h3><p>Som cavo e peças estufadas na fachada podem anteceder a queda de placas.</p></li>
-<li><h3>Infiltração que volta</h3><p>Se a mancha reaparece após a pintura, a origem da água não foi tratada.</p></li><li><h3>Quadro elétrico quente</h3><p>Aquecimento, cheiro de queimado ou disjuntor que desarma com frequência.</p></li><li><h3>Porta que emperra com trincas</h3><p>Pode indicar movimentação da estrutura ou da fundação.</p></li></ul></div></section><section class="band pd"><div class="in"><h2>Ferramentas para manter a rotina em dia</h2><ul class="three"><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: foto de um serviço registrada no celular"><rect width="320" height="200" fill="#f9d5c6"/><path d="M0 0h110v200H0z" fill="#e06a45"/><path d="M0 50h110M0 100h110M0 150h110M36 0v50M76 50v50M36 100v50M76 150v50" stroke="#c8431f" stroke-width="4"/><path d="M28 118l20-22-8-14 26-30" stroke="#14183a" stroke-width="5" fill="none"/><rect x="124" y="14" width="104" height="186" rx="14" fill="#14183a"/><rect x="132" y="28" width="88" height="172" fill="#fff"/><rect x="140" y="38" width="72" height="62" fill="#e06a45"/><path d="M140 58h72M140 80h72M162 38v20M190 58v22M162 80v20" stroke="#c8431f" stroke-width="3"/><rect x="152" y="50" width="44" height="34" fill="#f4e7d6"/><rect x="140" y="110" width="72" height="8" fill="#2440b8"/><rect x="140" y="126" width="52" height="6" fill="#b9c4ea"/><rect x="140" y="140" width="62" height="6" fill="#b9c4ea"/><rect x="140" y="160" width="72" height="24" rx="4" fill="#cdd8fb"/><circle cx="238" cy="108" r="30" fill="#2440b8" stroke="#fff" stroke-width="5"/><path d="M224 108l10 12 19-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Provah</h3><p><b>Registro de evidências</b><br>Organize por protocolo as fotos que a equipe envia nos grupos de WhatsApp e transforme em relatórios.</p><a href="https://provah-web.com.br/">Conhecer o Provah</a></li><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: reservatório de água com nível acompanhado pelo celular"><rect width="320" height="200" fill="#cdd8fb"/><rect y="172" width="320" height="28" fill="#a08b74"/><rect x="34" y="44" width="132" height="128" rx="6" fill="#fff"/><rect x="44" y="84" width="112" height="78" fill="#4fa3dc"/><path d="M44 84q14-9 28 0t28 0 28 0 28 0v12H44z" fill="#7fc3ee"/><rect x="26" y="32" width="148" height="16" rx="4" fill="#7f8798"/><path d="M130 48v104" stroke="#14183a" stroke-width="5"/><circle cx="130" cy="86" r="10" fill="#c8431f"/><path d="M190 74q12 14 0 30M203 62q22 26 0 54" stroke="#c8431f" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="232" y="30" width="70" height="136" rx="11" fill="#14183a"/><rect x="238" y="42" width="58" height="112" fill="#fff"/><rect x="250" y="54" width="34" height="70" rx="4" fill="#d5dbe8"/><rect x="250" y="80" width="34" height="44" rx="4" fill="#2440b8"/><rect x="246" y="134" width="42" height="7" fill="#c8431f"/></svg><h3>Monitorah</h3><p><b>Monitoramento de reservatórios</b><br>Acompanhe os reservatórios de água do condomínio.</p><a href="https://wa.me/5598984270850?text=Ol%C3%A1%21%20Vi%20o%20guia%20de%20manuten%C3%A7%C3%A3o%20e%20quero%20saber%20mais%20sobre%20o%20Monitorah.">Conhecer o Monitorah</a></li><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: medidor de consumo ao lado de um gráfico de barras"><rect width="320" height="200" fill="#ffe9b8"/><rect y="116" width="164" height="26" fill="#7f8798"/><rect x="0" y="108" width="20" height="42" fill="#5b6378"/><rect x="144" y="108" width="20" height="42" fill="#5b6378"/><circle cx="82" cy="100" r="62" fill="#2440b8"/><circle cx="82" cy="100" r="50" fill="#fff"/><g fill="#14183a"><rect x="46" y="76" width="16" height="22" rx="2"/><rect x="65" y="76" width="16" height="22" rx="2"/><rect x="84" y="76" width="16" height="22" rx="2"/></g><rect x="103" y="76" width="16" height="22" rx="2" fill="#c8431f"/><circle cx="82" cy="122" r="15" fill="#d5dbe8"/><path d="M82 122l9-9" stroke="#c8431f" stroke-width="4" stroke-linecap="round"/><path d="M186 168h118" stroke="#14183a" stroke-width="5"/><g fill="#2440b8"><rect x="192" y="118" width="18" height="48"/><rect x="216" y="108" width="18" height="58"/><rect x="240" y="122" width="18" height="44"/></g><rect x="264" y="46" width="18" height="120" fill="#c8431f"/><path d="M188 96h112" stroke="#14183a" stroke-width="3" stroke-dasharray="7 6"/></svg><h3>Medicondo</h3><p><b>Controle de consumos</b><br>Leia os medidores de água e gás por foto, divida a conta entre as unidades e gere relatórios.</p><div class="lojas"><a href="https://play.google.com/store/apps/details?id=space.manus.condo.meter.app.t20260214110123">Baixar no Google Play</a><a href="https://apps.apple.com/br/app/id6835565316">Baixar na App Store</a></div></li></ul></div></section>
+<li><h3>Infiltração que volta</h3><p>Se a mancha reaparece após a pintura, a origem da água não foi tratada.</p></li><li><h3>Quadro elétrico quente</h3><p>Aquecimento, cheiro de queimado ou disjuntor que desarma com frequência.</p></li><li><h3>Porta que emperra com trincas</h3><p>Pode indicar movimentação da estrutura ou da fundação.</p></li></ul></div></section><section class="band pd"><div class="in"><h2>Ferramentas para manter a rotina em dia</h2><ul class="three"><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: foto de um serviço registrada no celular"><rect width="320" height="200" fill="#dbe9f5"/><path d="M0 0h110v200H0z" fill="#7db9e2"/><path d="M0 50h110M0 100h110M0 150h110M36 0v50M76 50v50M36 100v50M76 150v50" stroke="#2a86c9" stroke-width="4"/><path d="M28 118l20-22-8-14 26-30" stroke="#0b2c4f" stroke-width="5" fill="none"/><rect x="124" y="14" width="104" height="186" rx="14" fill="#0b2c4f"/><rect x="132" y="28" width="88" height="172" fill="#fff"/><rect x="140" y="38" width="72" height="62" fill="#7db9e2"/><path d="M140 58h72M140 80h72M162 38v20M190 58v22M162 80v20" stroke="#2a86c9" stroke-width="3"/><rect x="152" y="50" width="44" height="34" fill="#f3f7fb"/><rect x="140" y="110" width="72" height="8" fill="#1565a8"/><rect x="140" y="126" width="52" height="6" fill="#b7c9dc"/><rect x="140" y="140" width="62" height="6" fill="#b7c9dc"/><rect x="140" y="160" width="72" height="24" rx="4" fill="#cfe3f4"/><circle cx="238" cy="108" r="30" fill="#1565a8" stroke="#fff" stroke-width="5"/><path d="M224 108l10 12 19-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Provah</h3><p><b>Registro de evidências</b><br>Organize por protocolo as fotos que a equipe envia nos grupos de WhatsApp e transforme em relatórios.</p><a href="https://provah-web.com.br/">Conhecer o Provah</a></li><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: reservatório de água com nível acompanhado pelo celular"><rect width="320" height="200" fill="#cfe3f4"/><rect y="172" width="320" height="28" fill="#7f93aa"/><rect x="34" y="44" width="132" height="128" rx="6" fill="#fff"/><rect x="44" y="84" width="112" height="78" fill="#4fa3dc"/><path d="M44 84q14-9 28 0t28 0 28 0 28 0v12H44z" fill="#8cc4ee"/><rect x="26" y="32" width="148" height="16" rx="4" fill="#7f8798"/><path d="M130 48v104" stroke="#0b2c4f" stroke-width="5"/><circle cx="130" cy="86" r="10" fill="#2a86c9"/><path d="M190 74q12 14 0 30M203 62q22 26 0 54" stroke="#2a86c9" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="232" y="30" width="70" height="136" rx="11" fill="#0b2c4f"/><rect x="238" y="42" width="58" height="112" fill="#fff"/><rect x="250" y="54" width="34" height="70" rx="4" fill="#d5dbe8"/><rect x="250" y="80" width="34" height="44" rx="4" fill="#1565a8"/><rect x="246" y="134" width="42" height="7" fill="#2a86c9"/></svg><h3>Monitorah</h3><p><b>Monitoramento de reservatórios</b><br>Acompanhe os reservatórios de água do condomínio.</p><a href="https://wa.me/5598984270850?text=Ol%C3%A1%21%20Vi%20o%20guia%20de%20manuten%C3%A7%C3%A3o%20e%20quero%20saber%20mais%20sobre%20o%20Monitorah.">Conhecer o Monitorah</a></li><li><svg viewBox="0 0 320 200" role="img" aria-label="Ilustração: medidor de consumo ao lado de um gráfico de barras"><rect width="320" height="200" fill="#c2dcf1"/><rect y="116" width="164" height="26" fill="#7f8798"/><rect x="0" y="108" width="20" height="42" fill="#5b6378"/><rect x="144" y="108" width="20" height="42" fill="#5b6378"/><circle cx="82" cy="100" r="62" fill="#1565a8"/><circle cx="82" cy="100" r="50" fill="#fff"/><g fill="#0b2c4f"><rect x="46" y="76" width="16" height="22" rx="2"/><rect x="65" y="76" width="16" height="22" rx="2"/><rect x="84" y="76" width="16" height="22" rx="2"/></g><rect x="103" y="76" width="16" height="22" rx="2" fill="#2a86c9"/><circle cx="82" cy="122" r="15" fill="#d5dbe8"/><path d="M82 122l9-9" stroke="#2a86c9" stroke-width="4" stroke-linecap="round"/><path d="M186 168h118" stroke="#0b2c4f" stroke-width="5"/><g fill="#1565a8"><rect x="192" y="118" width="18" height="48"/><rect x="216" y="108" width="18" height="58"/><rect x="240" y="122" width="18" height="44"/></g><rect x="264" y="46" width="18" height="120" fill="#2a86c9"/><path d="M188 96h112" stroke="#0b2c4f" stroke-width="3" stroke-dasharray="7 6"/></svg><h3>Medicondo</h3><p><b>Controle de consumos</b><br>Leia os medidores de água e gás por foto, divida a conta entre as unidades e gere relatórios.</p><div class="lojas"><a href="https://play.google.com/store/apps/details?id=space.manus.condo.meter.app.t20260214110123">Baixar no Google Play</a><a href="https://apps.apple.com/br/app/id6835565316">Baixar na App Store</a></div></li></ul></div></section>
 <section class="band ct"><div class="in"><div><h2>Quer apoio para cuidar do prédio?</h2><p class="why">A Jota Engenharia faz manutenção preventiva e corretiva, laudos, recuperação estrutural e assessoria de engenharia.</p></div>
 <div><div class="tel">(98) 98427-0850</div><address>Jota Engenharia, São Luís, MA<br>Edifício São Luís Offices, sala 706<br><a href="https://www.instagram.com/jota_engenharia_slz/">@jota_engenharia_slz</a> e <a href="/">jotaslz.com</a></address><a class="wa" href="https://wa.me/5598984270850?text=Ol%C3%A1%21%20Vi%20o%20guia%20de%20manuten%C3%A7%C3%A3o%20e%20preciso%20de%20apoio%20no%20meu%20pr%C3%A9dio.">Falar no WhatsApp</a></div></div></section>
 </main>
 <footer class="band"><div class="in"><p>As frequências resumem exemplos do Anexo A da ABNT NBR 5674, edição de 2012. A norma teve <a href="https://www.normas.com.br/visualizar/abnt-nbr-nm/5612/nbr5674-manutencao-de-edificacoes-requisitos-para-o-sistema-de-gestao-de-manutencao">nova edição em janeiro de 2024</a>: confira o texto vigente antes de adotar o plano.</p><p>O manual do edifício, os fabricantes e a legislação local prevalecem. Elevadores e limpeza de reservatórios não estão nesta lista e devem entrar no plano conforme essas fontes.</p></div></footer>
 </div>
 
+<style>.sf{background:#071f39;color:#8fa7c2;font-size:14px;padding:32px 0}.sf .wrap{width:min(1160px,92%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.sf .soc{display:flex;gap:12px}.sf .soc a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}.sf svg{width:18px;height:18px;fill:#cfe0f1}</style>
+<div class="sf">
+  <div class="wrap">
+    <span>© 2026 Jota Engenharia e Manutenção Ltda. · São Luís - MA</span>
+    <div class="soc">
+      <a href="https://www.instagram.com/jota_engenharia_slz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2C19.1 1.6 17.6 1.2 16 1.1 14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.6 3.7 2.8 2.5 4 2.2 5.4 2.1 7 2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.7 1.6 4.3 1.7 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.7 1.2-1.2 1.6-2.6 1.7-4.2.1-1.6.1-6.4 0-8zm-2.1 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 3.5C7.9 3 10.9 3.1 12.3 3.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.8z"/></svg></a>
+      <a href="https://www.facebook.com/consultoriapredialslz/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.4 10.5 5.9V8H8.5v3h2v11h3.5V11h2.6l.4-3H14z"/></svg></a>
+      <a href="https://wa.me/5598984270850" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg></a>
+    </div>
+  </div>
+</div>
 <script>{
 const $=i=>document.getElementById(i),A='Dá para fazer sozinho',B='Só a verificação é com você';
 // nome, nivel, causa, separar, passos, parar, etiqueta [x,y,largura], ponto
@@ -176,7 +218,7 @@ mofo:['Mofo na parede',A,'Mofo precisa de umidade. Limpar resolve a mancha; vent
 porta:['Porta raspando ou rangendo',A,'Rangido é falta de lubrificação. Raspar costuma ser parafuso solto na dobradiça ou madeira inchada.',['Chave de fenda ou Phillips','Lubrificante','Lixa para madeira','Lápis'],['Abra e feche devagar para achar o ponto de contato e marque com o lápis.','Aperte todos os parafusos das dobradiças e teste de novo.','Para o rangido, lubrifique os pinos e movimente a porta.','Se ainda raspar, lixe aos poucos só a área marcada.','Sele a madeira lixada com verniz ou tinta, para não inchar outra vez.'],'O batente saiu do prumo ou surgiram trincas perto da porta. Pode haver movimentação da parede. Porta corta-fogo não deve ser alterada.',[0,0,0],[482,226],'Porta']};
 S.chuveiro[6]=[88,246,116];S.disjuntor[6]=[474,410,124];S.tomada[6]=[392,450,104];S.mofo[6]=[508,244,86];S.porta[6]=[364,196,82];
 /* Ilustrações: cada desenho cabe em ±35; as cenas combinam "nome x y escala giro" */
-const cB='#2440b8',cb='#5673d8',cs='#4fa3dc',cc='#c8431f',co='#e06a45',cg='#7f8798',cG='#5b6378',cw='#fff',cy='#ffc53d',ct='#e6d3bc',cn='#a86a3c',ck='#14183a',cl='#d5dbe8',cm='#6f7d50';
+const cB='#1565a8',cb='#2a86c9',cs='#4fa3dc',cc='#2a86c9',co='#7db9e2',cg='#7f8798',cG='#5b6378',cw='#fff',cy='#ffc53d',ct='#dbe6f0',cn='#a86a3c',ck='#0b2c4f',cl='#d5dbe8',cm='#6f7d50';
 const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,O=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,D=(d,f)=>`<path d="${d}" fill="${f}"/>`,N=(d,s,w,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const tank=(c,y)=>R(-37,-28,74,58,cw,5)+R(-31,y,62,25-y,c)+R(12,-14,7,39,cg)+R(4,20,23,7,cc)+N(`M-30 ${y-6}h16`,cG,3)+O(-10,y-5,7,co);
 const Q={
@@ -192,14 +234,14 @@ cartucho:R(-10,-28,20,28,ct,3)+R(-14,-4,28,9,cc,2)+R(-6,5,12,20,cg),
 sacola:N('M-10-10v-6q0-11 10-11t10 11v6',ck,3)+D('M-22-12h44l5 40h-54z',cc)+O(0,8,8,cw),
 gira:N('M-18 10A20 20 0 1 1 15 13',cB,6)+D('M23 2L20 24 3 13z',cB),
 seta:N('M0-20V6',cc,7)+D('M-13 4h26L0 23z',cc),
-ok:O(0,0,16,cB)+N('M-7 0l5 6 10-11',cw,4.5),nao:O(0,0,16,cc)+N('M-6-6L6 6M6-6L-6 6',cw,4.5),
+ok:O(0,0,16,cB)+N('M-7 0l5 6 10-11',cw,4.5),nao:O(0,0,16,'#b3261e')+N('M-6-6L6 6M6-6L-6 6',cw,4.5),
 caixa:tank(cs,-10),caixacor:tank('#b0307a',-10),caixavazia:tank(cs,17),
 corante:R(-10,-8,20,30,'#b0307a',4)+D('M-6-8l4-18h4l4 18z',ck)+R(-6,2,12,9,cw),
 relogio:O(0,0,27,cB)+O(0,0,20,cw)+N('M0-12V0l9 5',ck,4),
 vaso:R(-2,-35,34,28,cw,3)+R(-30,-8,64,7,cl,3)+D('M-26-1h57q-2 22-19 24v11h-22v-11q-14-6-16-24z',cw),
 balde:N('M-20-14q20-24 40 0',cg,4)+D('M-21-14h42l-6 40h-30z',cB)+R(-24,-18,48,7,cb,3),
 sifao:N('M-14-32v32q0 17 14 17t14-17v-6h22',cg,12,'stroke-linecap="butt"')+R(-23,-20,18,9,cc,2)+R(20,-14,9,17,cc,2),
-desent:R(-3.5,-36,7,42,cn)+D('M-21 24q0-22 21-22t21 22z',cc)+R(-24,22,48,7,'#93300f',3),
+desent:R(-3.5,-36,7,42,cn)+D('M-21 24q0-22 21-22t21 22z',cc)+R(-24,22,48,7,'#1565a8',3),
 escova:R(-34,-6,42,10,cn,5)+R(4,-10,30,10,cB,3)+R(7,0,24,13,cw),
 luva:D('M-15 30V6q-14-7-13-17 9-3 14 7v-22q0-6 5-6t5 6v-4q0-6 5-6t5 6v4q0-5 5-5t5 5v8q0-4 4.500-4t4.500 4V8l-5 22z',cy)+R(-17,22,38,9,cc,2),
 deterg:R(-13,-12,26,40,co,6)+R(-5,-24,10,12,ck,2)+R(-13,2,26,12,cw),
@@ -249,7 +291,7 @@ disjuntor:[['lanterna'],['tomada -36 0 1.25;plugue 34 4 1.2 -90','desliga -46 0 
 tomada:[['abajur 0 0 .95'],['abajur -34 0 1.25;tomada 40 0 1.1','benj -22 0 1.3;nao 50 0 1.3','quadro -26 0 1.3;lanterna 44 6 .9 180','tomada -46 -4 .95;nota 6 0 1.15;lapis 46 8 1 -50','desliga -46 0 1.1;eletric 34 2 1.3']],
 mofo:[['luva -14 6 .8;mascara 16 -8 .7','sanit','balde -8 4 .9;pano 18 18 .6','rolo'],['janela -26 0 1.25;vento 46 0 1','sanit -40 0 1.2;mofo 24 0 1.1;pano 38 10 .9','relogio -36 0 1.2;pano 34 0 1.2','movel -38 0 1.2;seta 6 0 1 90;vento 52 0 .9','rolo -24 0 1.3;ok 48 0 1.3']],
 porta:[['fenda','oleo','lixa','lapis'],['porta -28 0 1.3;marca -28 46 1;lapis 34 20 1.2 180','dobr -28 0 1.3;fenda 40 0 1.05 180','oleo 40 6 1.2;gota 6 -18 .7;dobr -34 0 1.25','porta -36 0 1.3;lixa 36 14 1.15 -12','pincel -30 0 1.25 20;lata 32 6 1.2']]};
-const TB=['#cdd8fb','#f9d5c6','#ffe9b8'];
+const TB=['#cfe3f4','#dbe9f5','#c2dcf1'];
 const cena=(s,i)=>`<svg class="cena" viewBox="-80 -55 160 110" aria-hidden="true"><rect x="-80" y="-55" width="160" height="110" rx="8" fill="${TB[i%3]}"/>${art(s)}</svg>`;
 const mini=s=>`<svg class="mini" viewBox="-44 -44 88 88" aria-hidden="true"><rect x="-44" y="-44" width="88" height="88" rx="12" fill="${TB[0]}"/>${art(s)}</svg>`;
 const K=Object.keys(S);
@@ -278,7 +320,7 @@ incendio:['Incêndio',[526,226,126],[433,226],[[1,'Teste da iluminação de emer
 eletrica:['Elétrica',[526,440,120],[394,486],[[0,'Gerador: óleo e ventilações, após o uso',L],[1,'Gerador: teste de funcionamento',L],[4,'Reaperto das conexões do quadro de distribuição',T],[5,'Tomadas, interruptores e pontos de luz',T]]],
 esgoto:['Esgoto',[526,578,112],[400,602],[[3,'Limpeza das caixas de esgoto, gordura e águas servidas',L]]]};
 const K=Object.keys(S);
-$('win').innerHTML=[185,250].flatMap(x=>[180,266,352].map(y=>`<rect x="${x}" y="${y}" width="46" height="54" fill="#27408f"/><path d="M${x} ${y+54}L${x+46} ${y}H${x}z" fill="#6f8fe0"/><rect x="${x-5}" y="${y+54}" width="56" height="7" fill="#c8674a"/>`)).join('');
+$('win').innerHTML=[185,250].flatMap(x=>[180,266,352].map(y=>`<rect x="${x}" y="${y}" width="46" height="54" fill="#123f6d"/><path d="M${x} ${y+54}L${x+46} ${y}H${x}z" fill="#8cc4ee"/><rect x="${x-5}" y="${y+54}" width="56" height="7" fill="#5b7390"/>`)).join('');
 $('plabs').innerHTML=K.map(k=>{const[n,[x,y,w],[a,b]]=S[k],e=x<300?x+w:x;return`<g class="lab" data-s="${k}" tabindex="0" role="button" aria-label="${n}"><path d="M${e} ${y+22}L${a} ${b}"/><circle cx="${a}" cy="${b}" r="8"/><rect x="${x}" y="${y}" width="${w}" height="44" rx="6"/><text x="${x+w/2}" y="${y+30}">${n}</text></g>`}).join('');
 const labs=[...$('plabs').children];
 function pick(k){labs.forEach(g=>{const o=g.dataset.s===k;g.classList.toggle('on',o);g.setAttribute('aria-pressed',o)});
@@ -293,7 +335,7 @@ $('pchips').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return
 $('copy').addEventListener('click',async()=>{const t=P.map((p,i)=>{const r=rows(i);return r.length?p[0]+'\n'+r.map(x=>`- ${x[0]}: ${x[1]} (${x[2]})`).join('\n'):''}).filter(Boolean).join('\n\n');
 try{await navigator.clipboard.writeText('Rotina de manutenção predial\n\n'+t);$('copy').textContent='Rotina copiada'}catch(e){$('copy').textContent='Não foi possível copiar'}setTimeout(()=>$('copy').textContent='Copiar rotina',2200)});
 pick('fachada');plan();
-const view=()=>{const p=location.hash==='#predio',was=$('v-predio').hidden;$('v-predio').hidden=!p;$('casa-v').hidden=p;$('t-casa').toggleAttribute('aria-current',!p);$('t-predio').toggleAttribute('aria-current',p);if(was===p)scrollTo(0,0)};
+const view=()=>{const p=location.hash==='#predio',was=$('v-predio').hidden;$('v-predio').hidden=!p;$('casa-v').hidden=p;$('t-casa').toggleAttribute('aria-current',!p);$('t-predio').toggleAttribute('aria-current',p);if(was===p)document.querySelector('.tabs').scrollIntoView()};
 addEventListener('hashchange',view);view();
 }</script>
 </body></html>
